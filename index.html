@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lane Patrick — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e10;
+    --bg-elevated: #141416;
+    --bg-card: #17171a;
+    --bg-card-hover: #1e1e22;
+    --text: #e8e6e1;
+    --text-muted: #8a887f;
+    --text-dim: #5a584f;
+    --accent: #e8aa3a;
+    --accent-glow: rgba(232, 170, 58, 0.10);
+    --accent-soft: #d4943a;
+    --border: #2a2a2e;
+    --border-light: #222225;
+    --radius: 10px;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(20px);
+    background: rgba(14, 14, 16, 0.85);
+    border-bottom: 1px solid var(--border-light);
+  }
+  nav .logo { font-family: var(--serif); font-size: 1.2rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+  nav .logo span { color: var(--accent); }
+  nav .nav-links { display: flex; gap: 2rem; list-style: none; }
+  nav .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s; }
+  nav .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 2.5rem 4rem; max-width: 1100px; margin: 0 auto;
+  }
+  .hero-label {
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 300;
+    color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(3.2rem, 7vw, 5.5rem);
+    font-weight: 400; line-height: 1.08; letter-spacing: -0.03em;
+    margin-bottom: 1.8rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-intro {
+    font-size: 1.15rem; color: var(--text-muted); max-width: 620px; line-height: 1.7;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+  .hero-meta {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+  .hero-meta .meta-item { display: flex; flex-direction: column; gap: 0.25rem; }
+  .meta-label { font-family: var(--mono); font-size: 0.68rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.12em; }
+  .meta-value { font-size: 0.95rem; color: var(--text); font-weight: 400; }
+
+  /* ── SECTIONS ── */
+  section { max-width: 1100px; margin: 0 auto; padding: 6rem 2.5rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.2rem;
+    margin-bottom: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem;
+  }
+  .section-number { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; }
+  .section-title { font-family: var(--serif); font-size: 2rem; font-weight: 400; letter-spacing: -0.02em; }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  .timeline { display: flex; flex-direction: column; gap: 2rem; }
+
+  .timeline-entry {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 2rem 2.2rem; position: relative; overflow: hidden; transition: all 0.35s ease;
+  }
+  .timeline-entry::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+    background: var(--accent); opacity: 0; transition: opacity 0.35s ease;
+  }
+  .timeline-entry:hover { background: var(--bg-card-hover); border-color: #333338; transform: translateX(4px); }
+  .timeline-entry:hover::before { opacity: 1; }
+
+  .timeline-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.3rem; flex-wrap: wrap; gap: 0.5rem; }
+  .timeline-entry h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; letter-spacing: -0.01em; }
+  .timeline-date {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--text-dim);
+    letter-spacing: 0.06em; white-space: nowrap; padding-top: 0.3rem;
+  }
+  .timeline-company { font-size: 0.92rem; color: var(--accent-soft); margin-bottom: 0.8rem; }
+  .timeline-entry p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .timeline-tag {
+    font-family: var(--mono); font-size: 0.65rem; color: var(--text-dim);
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    padding: 0.25em 0.7em; border-radius: 20px; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+
+  /* ── PROJECT CARDS ── */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  .project-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.8rem 2rem; transition: all 0.35s ease; display: flex; flex-direction: column;
+  }
+  .project-card:hover { background: var(--bg-card-hover); border-color: #333338; }
+
+  .project-card .card-label {
+    font-family: var(--mono); font-size: 0.68rem; color: var(--text-dim);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.6rem;
+  }
+  .project-card h4 { font-family: var(--serif); font-size: 1.15rem; font-weight: 400; margin-bottom: 0.6rem; }
+  .project-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.65; flex-grow: 1; }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem;
+    color: var(--accent-soft); text-decoration: none; font-size: 0.82rem; font-weight: 400; transition: color 0.3s, gap 0.3s;
+  }
+  .project-link:hover { color: var(--accent); gap: 0.8rem; }
+  .project-link svg { width: 14px; height: 14px; }
+  .arrow-svg { display: inline; }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .skill-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 1.6rem; text-align: center; transition: all 0.35s ease;
+  }
+  .skill-card:hover { background: var(--bg-card-hover); border-color: var(--accent); transform: translateY(-3px); }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 0.6rem; display: block; }
+  .skill-card h4 { font-family: var(--serif); font-size: 1rem; font-weight: 400; margin-bottom: 0.35rem; }
+  .skill-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; }
+
+  /* ── CONTACT ── */
+  .contact-section { text-align: center; padding: 6rem 2.5rem 8rem; }
+  .contact-section h2 {
+    font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400; letter-spacing: -0.02em; margin-bottom: 1rem;
+  }
+  .contact-section h2 em { font-style: italic; color: var(--accent); }
+  .contact-section p { color: var(--text-muted); font-size: 1rem; max-width: 480px; margin: 0 auto 2.5rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.8rem 1.6rem; border: 1px solid var(--border); border-radius: 50px;
+    color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 400;
+    transition: all 0.3s ease; background: transparent;
+  }
+  .contact-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+  .contact-btn svg { width: 16px; height: 16px; }
+
+  /* ── FOOTER ── */
+  footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border-light); }
+  footer p { font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.08em; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav .nav-links { gap: 1.2rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-meta { flex-direction: column; gap: 1rem; }
+    section { padding: 4rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .contact-section { padding: 4rem 1.5rem 6rem; }
+  }
+  @media (max-width: 480px) {
+    nav .nav-links { display: none; }
+    .hero h1 { font-size: 2.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">Lane<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-label">Portfolio — 2026</div>
+  <h1>Lane Patrick<br><em>Content Marketing Specialist</em></h1>
+  <p class="hero-intro">
+    I build content strategies that move the needle — multi-channel campaigns, end-to-end video production, CRM email systems, and brand storytelling across B2B and B2C environments in education, technology, and digital platforms.
+  </p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-label">Based in</span>
+      <span class="meta-value">Barcelona, Spain</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Languages</span>
+      <span class="meta-value">English (Native) · Spanish</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Education</span>
+      <span class="meta-value">B.A. Communication Studies · A.A. Broadcasting</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EXPERIENCE ═══════════ -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+
+  <div class="timeline">
+
+    <div class="timeline-entry fade-in">
+      <div class="timeline-top">
+        <h3>Content Marketing Specialist</h3>
+        <span class="timeline-date">Jun 2025 — Present</span>
+      </div>
+      <div class="timeline-company">Difusión · Klett World Languages — Barcelona</div>
+      <p>
+        Lead content marketing across the full product catalog for an international language education publisher.
+        Write, voice, present on camera, and edit promotional video content end-to-end, and established production guidelines for internal and external collaborators.
+        Develop LinkedIn thought leadership content for senior leaders alongside a bilingual Instagram strategy (EN/ES).
+        Execute integrated campaigns for product launches including Reporteros, Das Reporterteam, Giovani Reporter, Generación AP, and Impuls Deutsch — spanning email, social media, and promotional collateral.
+        Built a CRM strategy framework for the K-12 language education market and tracked campaign performance, contributing to significant year-over-year growth in Free Sample Requests.
+        Established brand voice and repeatable content production processes coordinated through Asana, collaborating cross-functionally with Sales, Editorial, Ed-Tech, and Adoptions teams.
+      </p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Video Production</span>
+        <span class="timeline-tag">Email / CRM</span>
+        <span class="timeline-tag">LinkedIn</span>
+        <span class="timeline-tag">Instagram</span>
+        <span class="timeline-tag">Copywriting</span>
+        <span class="timeline-tag">Asana</span>
+      </div>
+    </div>
+
+    <div class="timeline-entry fade-in">
+      <div class="timeline-top">
+        <h3>B2C Content Manager</h3>
+        <span class="timeline-date">Jun 2023 — Jan 2025</span>
+      </div>
+      <div class="timeline-company">Hosco — Barcelona</div>
+      <p>
+        Managed all B2C content for Hosco's social network and jobs portal for the hospitality industry — overseeing CRM campaigns, social media, web content, community engagement, and the "Fast Track" portal launch.
+        Grew Instagram following by 4,000+ (33% growth) through organic content marketing and partner posts.
+        Coordinated external translators and collaborated with the design team on brand-consistent content across multiple languages.
+        Produced videos for Instagram and YouTube and managed the B2C WordPress account.
+      </p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">Content Strategy</span>
+        <span class="timeline-tag">Community</span>
+        <span class="timeline-tag">Instagram Growth</span>
+        <span class="timeline-tag">WordPress</span>
+        <span class="timeline-tag">CRM</span>
+      </div>
+    </div>
+
+    <div class="timeline-entry fade-in">
+      <div class="timeline-top">
+        <h3>Senior B2C Copywriter</h3>
+        <span class="timeline-date">Apr 2022 — May 2023</span>
+      </div>
+      <div class="timeline-company">Hosco — Barcelona</div>
+      <p>
+        Wrote UX/UI and micro-copy for Hosco's website redesign and B2C advice blog overhaul.
+        Created English copy for CRM email campaigns, using A/B testing and performance reporting to optimize engagement.
+        Published weekly advice articles and monthly in-depth interviews with respected hospitality industry figures.
+      </p>
+      <div class="timeline-tags">
+        <span class="timeline-tag">UX Writing</span>
+        <span class="timeline-tag">A/B Testing</span>
+        <span class="timeline-tag">Editorial</span>
+        <span class="timeline-tag">Email Campaigns</span>
+      </div>
+    </div>
+
+    <div class="timeline-entry fade-in">
+      <div class="timeline-top">
+        <h3>Junior B2C Copywriter</h3>
+        <span class="timeline-date">Jul 2021 — Apr 2022</span>
+      </div>
+      <div class="timeline-company">Hosco — Barcelona</div>
+      <p>
+        Supported the marketing team with English copywriting for CRM campaigns, blog content, and social media across Hosco's B2C channels.
+      </p>
+    </div>
+
+    <div class="timeline-entry fade-in">
+      <div class="timeline-top">
+        <h3>English Teacher</h3>
+        <span class="timeline-date">Nov 2013 — Jun 2022</span>
+      </div>
+      <div class="timeline-company">Freelance — Barcelona</div>
+      <p>
+        Taught business English to corporate executives, lawyers, doctors, and university-track students. Clients included Primavera Sound and RBA.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Selected Projects</h2>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="card-label">KWL · Product Launch</div>
+      <h4>Reporteros Revised Edition Campaign</h4>
+      <p>End-to-end marketing campaign for the relaunch of a flagship Spanish textbook series — email sequences, landing page copy, brochures, social media content, and voiceover scripts for promotional video.</p>
+      <a href="#" class="project-link">View details <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="card-label">KWL · Video Production</div>
+      <h4>Promotional Video Content</h4>
+      <p>Wrote, voiced, presented on camera, and edited promotional videos across the full product catalog. Established production guidelines and bilingual content standards for internal and external collaborators.</p>
+      <a href="#" class="project-link">View details <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="card-label">KWL · Strategy</div>
+      <h4>Podcast Concept Development</h4>
+      <p>Developed a full podcast pitch targeting K-12 world language educators — competitive landscape research, format strategy, guest pipeline, first 10 episode outlines, and a 12-month launch and growth plan.</p>
+      <a href="#" class="project-link">View details <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="card-label">KWL · CRM & Email</div>
+      <h4>Email Strategy Framework</h4>
+      <p>Built a CRM email strategy framework for the K-12 language education market — segmentation guidelines, tone standards, compliance requirements, and timing aligned to academic calendars. Contributed to significant YoY growth in Free Sample Requests.</p>
+      <a href="#" class="project-link">View details <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="card-label">Hosco · Growth</div>
+      <h4>Instagram & Community Growth</h4>
+      <p>Grew Hosco's Instagram following by 33% (4,000+ new followers) through organic content marketing and partner posts. Managed community engagement and produced video content for Instagram and YouTube channels.</p>
+      <a href="#" class="project-link">View details <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="card-label">Hosco · UX & Editorial</div>
+      <h4>Website Redesign Copy & Blog Overhaul</h4>
+      <p>Wrote UX/UI and micro-copy for Hosco's full website redesign. Overhauled the B2C advice blog and published weekly articles alongside monthly in-depth interviews with hospitality industry leaders.</p>
+      <a href="#" class="project-link">View details <svg class="arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ SKILLS ═══════════ -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-number">03</span>
+    <h2 class="section-title">What I Bring</h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <span class="skill-icon">◆</span>
+      <h4>Content Strategy</h4>
+      <p>Editorial planning, multi-channel campaigns, content calendars, and brand voice development.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">▶</span>
+      <h4>Video Production</h4>
+      <p>End-to-end — scripting, voiceover, on-camera, editing, and production guidelines.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">✎</span>
+      <h4>Copywriting</h4>
+      <p>Campaign copy, UX/UI micro-copy, landing pages, brochures, web content, and editorial.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">◎</span>
+      <h4>Email & CRM</h4>
+      <p>Campaign strategy, segmentation, A/B testing, performance tracking, and CRM frameworks.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">≡</span>
+      <h4>Social Media</h4>
+      <p>Instagram, LinkedIn thought leadership, community management, organic growth, and partner collaborations.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <span class="skill-icon">🎙</span>
+      <h4>Podcast & Audio</h4>
+      <p>Concept development, competitive research, format strategy, guest pipelines, and launch planning.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact" class="contact-section">
+  <h2 class="fade-in">Let's <em>work together</em></h2>
+  <p class="fade-in">Currently open to full-time content marketing roles, freelance projects, and creative collaborations in Barcelona and remote.</p>
+  <div class="contact-links fade-in">
+    <a href="#" class="contact-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+      Email
+    </a>
+    <a href="#" class="contact-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a href="#" class="contact-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+      Instagram
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>Lane Patrick · Barcelona · 2026</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
